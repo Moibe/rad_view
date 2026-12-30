@@ -76,9 +76,9 @@
 		<h1 class="text-2xl font-semibold">API keys</h1>
 		<p class="max-w-3xl text-sm text-muted-foreground">
 			Las llaves con que los clientes llaman a RAD, en la cabecera <code class="codigo">X-API-Key</code>.
-			Hoy RAD está en <strong class="font-medium text-foreground">modo observación</strong>: la llave
-			es opcional y nadie se rechaza por ella, pero cada petición queda registrada con la llave que
-			trajo (o sin ella) en <a href="/uso" class="text-primary hover:underline">Uso</a>.
+			La llave es <strong class="font-medium text-foreground">obligatoria</strong>: sin una válida, RAD
+			rechaza la petición con un 401. Todas, también las rechazadas, quedan registradas en
+			<a href="/uso" class="text-primary hover:underline">Uso</a>.
 		</p>
 	</div>
 
@@ -115,10 +115,24 @@
 						{#if copiado}<Check />Copiada{:else}<Copy />Copiar{/if}
 					</Button>
 				</div>
-				<p class="text-xs text-muted-foreground">
-					El cliente la manda así en cada petición:
-					<code class="codigo">X-API-Key: {nueva.prefijo}…</code>
-				</p>
+				<div class="flex flex-col gap-1.5 text-sm">
+					<p class="font-medium">Dónde se usa</p>
+					<ul class="flex list-disc flex-col gap-1 pl-5 text-muted-foreground">
+						<li>
+							En cada petición a RAD, en la cabecera
+							<code class="codigo">X-API-Key: {nueva.prefijo}…</code>
+						</li>
+						<li>
+							Para probar en el <code class="codigo">/docs</code> de RAD: botón «Authorize», pegas la
+							llave y luego «Execute».
+						</li>
+						<li>
+							<strong class="font-medium text-foreground">No va en ningún <code class="codigo">.env</code></strong>
+							de RAD ni de este panel: <code class="codigo">RAD_ADMIN_TOKEN</code> es otra cosa y no se
+							reemplaza con ella.
+						</li>
+					</ul>
+				</div>
 			</Card.Content>
 			<Card.Footer class="justify-end">
 				<Button variant="outline" onclick={() => (guardada = nueva.id)}>Ya la guardé</Button>
@@ -259,9 +273,9 @@
 		<AlertDialog.Header>
 			<AlertDialog.Title>¿Revocar la llave de {porRevocar?.cliente}?</AlertDialog.Title>
 			<AlertDialog.Description>
-				<code class="codigo">{porRevocar?.prefijo}…</code> dejará de valer y no se puede deshacer. Mientras
-				RAD esté en modo observación sus peticiones se siguen atendiendo y quedan marcadas como
-				«llave revocada»; cuando RAD exija llave, se rechazarán.
+				<code class="codigo">{porRevocar?.prefijo}…</code> dejará de valer de inmediato y no se puede
+				deshacer. RAD rechazará con un 401 toda petición que la traiga, y quedará en Uso como «llave
+				revocada». Si el cliente la sigue usando, genera y entrégale otra antes de revocar esta.
 			</AlertDialog.Description>
 		</AlertDialog.Header>
 		<form
