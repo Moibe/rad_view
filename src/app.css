@@ -116,6 +116,24 @@
 	--primary-bg: #eef2ff;
 	--shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
 	--shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+	/* Gráficas de uso: una serie por resultado. Trío validado para daltonismo (deutan ΔE 15.3) sobre
+	   blanco; el ámbar queda bajo 3:1, por eso cada gráfica lleva leyenda, tooltip y vista de tabla. */
+	--uso-procesado: #4268fb;
+	--uso-no-procesado: #eda100;
+	--uso-error: #e34948;
+	--grafica-rejilla: #eef2f6;
+	--grafica-base: #cbd5e1;
+	/* Etiqueta y franja del ambiente (TopNav y login): prod en rojo para que no se confunda. */
+	--ambiente-prod: #dc2626;
+	--ambiente-prod-texto: #ffffff;
+	--ambiente-staging: #7c3aed;
+	--ambiente-staging-texto: #ffffff;
+	--ambiente-test: #0e7490;
+	--ambiente-test-texto: #ffffff;
+	--ambiente-dev: #f59e0b;
+	--ambiente-dev-texto: #422006;
+	--ambiente-local: #e2e8f0;
+	--ambiente-local-texto: #334155;
 }
 
 /* El oscuro de nexus, por si algún día se agrega el interruptor (hoy nada pone la clase .dark). */
@@ -175,5 +193,34 @@
 	}
 	body {
 		@apply bg-background text-foreground font-sans;
+	}
+}
+
+/* Impresión ("Exportar PDF" de /uso imprime la misma página): `.solo-impresion` solo sale en el
+   papel y `.no-imprimir` solo en pantalla. Los colores (puntos, barras, gráfica) se imprimen tal
+   cual, sin que el navegador los quite para ahorrar tinta. */
+.solo-impresion {
+	display: none;
+}
+@media print {
+	.solo-impresion {
+		display: block;
+	}
+	.no-imprimir {
+		display: none !important;
+	}
+	html,
+	body {
+		background: #fff !important; /* el #fcfcfc de la app saldría como un recuadro gris */
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+	/* El contorno de la tarjeta es un ring: un box-shadow 1 px POR FUERA. Si la tarjeta empieza
+	   arriba de una hoja, ese pixel cae al pie de la anterior como una rayita suelta. En papel va
+	   un borde, que queda por dentro. */
+	[data-slot='card'] {
+		box-shadow: none;
+		border: 1px solid var(--border);
+		break-inside: avoid;
 	}
 }
