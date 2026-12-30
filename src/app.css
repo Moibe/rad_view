@@ -126,6 +126,10 @@
 	/* Etiqueta y franja del ambiente (TopNav y login): prod en rojo para que no se confunda. */
 	--ambiente-prod: #dc2626;
 	--ambiente-prod-texto: #ffffff;
+	--ambiente-staging: #7c3aed;
+	--ambiente-staging-texto: #ffffff;
+	--ambiente-test: #0e7490;
+	--ambiente-test-texto: #ffffff;
 	--ambiente-dev: #f59e0b;
 	--ambiente-dev-texto: #422006;
 	--ambiente-local: #e2e8f0;

@@ -66,6 +66,12 @@
   .topnav.prod {
     --franja: var(--ambiente-prod);
   }
+  .topnav.staging {
+    --franja: var(--ambiente-staging);
+  }
+  .topnav.test {
+    --franja: var(--ambiente-test);
+  }
   .topnav.dev {
     --franja: var(--ambiente-dev);
   }

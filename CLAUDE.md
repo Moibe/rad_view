@@ -70,9 +70,9 @@ Hecho y verificado (check + build limpios; login/logout probados con curl y con 
       - Se probó generando el PDF con Chromium y revisándolo hoja por hoja: todas carta vertical, sin
         `/Rotate`.
 - **Etiqueta de ambiente** en el header y en el login (`EtiquetaAmbiente.svelte`) más una franja de color
-  arriba de la TopNav: Producción en rojo, Desarrollo en ámbar, Local en gris. La decide
+  arriba de la TopNav: Producción en rojo, Staging en morado, Test en azul verdoso, Desarrollo en ámbar, Local en gris. La decide
   `$lib/server/ambiente.ts`: `AMBIENTE` del `.env` si está; si no, `npm run dev` → local, `PORT` 4901 → dev,
-  4902 → prod (por eso funciona sin tocar los `.env` del server).
+  4903 → test, 4904 → staging, 4902 → prod (por eso funciona sin tocar los `.env` del server).
   - Horas: todo en hora del centro de México (`ZONA`/`OFFSET_MIN` de `$lib/rad.ts`), igual que RAD.
   - Íconos de lucide por archivo (`@lucide/svelte/icons/x`), no del barril: el barril hace que Vite
     reoptimice todo el paquete y recargue la página a media prueba.
@@ -99,7 +99,10 @@ Cambias el schema → `npm run db:generate` (commitea la migración de `drizzle/
 
 App **nueva de CSI → empieza SOLO en DEV** (política de Moibe): rama `dev`, `PROJECT_BRANCH="dev"`, en
 `apps.json` de webhook-central `"branch": "dev"`, `"env": "dev"` y sin `merge_url`. Modelo:
-`constructor-agente-rag` / `inventario-ti`. Puertos: **dev 4901**, **prod 4902** (cuando se promueva).
+`constructor-agente-rag` / `inventario-ti`. Puertos: **dev 4901**, **test 4903**, **staging 4904**, **prod 4902**.
+**Los cuatro ambientes desde 2026-12-29** (pedido de Moibe): cada uno en su rama (`dev`, `test`, `staging`, `main`), su
+checkout y su propia base, contra el RAD del mismo ambiente. Se promueve dev → test, dev → staging y staging → main con los botones de
+webhook-central-ui. Test y Staging se arman con `scripts/crear-ambientes-rad.sh` de webhook-central.
 **Desplegada en DEV desde 2026-11-23**: checkout `~/code/rad_view-dev`, pm2 `rad-view-dev`, puerto 4901
 (responde desde la red de la oficina), registrada en webhook-central como `rad_view-dev` (hook
 `despliegue-rad_view-dev`, pestaña Dev). El `.env` del server ya trae `RAD_URL=http://127.0.0.1:8102` y

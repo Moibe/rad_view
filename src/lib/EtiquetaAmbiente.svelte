@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Etiqueta del ambiente (producción / desarrollo / local), para no confundir el panel de
+	// Etiqueta del ambiente (producción / staging / test / desarrollo / local), para no confundir el panel de
 	// prod con el de dev: las llaves de uno no sirven en el RAD del otro.
 	import type { Ambiente } from '$lib/tipos';
 
@@ -7,6 +7,8 @@
 
 	const NOMBRE: Record<Ambiente, { largo: string; corto: string; titulo: string }> = {
 		prod: { largo: 'Producción', corto: 'PROD', titulo: 'Producción: administra el RAD de producción' },
+		staging: { largo: 'Staging', corto: 'STAGING', titulo: 'Staging: administra el RAD de staging' },
+		test: { largo: 'Test', corto: 'TEST', titulo: 'Test: administra el RAD de test' },
 		dev: { largo: 'Desarrollo', corto: 'DEV', titulo: 'Desarrollo: administra el RAD de dev' },
 		local: { largo: 'Local', corto: 'LOCAL', titulo: 'Local: corre en este equipo' }
 	};
@@ -42,6 +44,14 @@
 	.prod {
 		--ambiente-fondo: var(--ambiente-prod);
 		--ambiente-texto: var(--ambiente-prod-texto);
+	}
+	.staging {
+		--ambiente-fondo: var(--ambiente-staging);
+		--ambiente-texto: var(--ambiente-staging-texto);
+	}
+	.test {
+		--ambiente-fondo: var(--ambiente-test);
+		--ambiente-texto: var(--ambiente-test-texto);
 	}
 	.dev {
 		--ambiente-fondo: var(--ambiente-dev);

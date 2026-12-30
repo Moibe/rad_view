@@ -105,7 +105,13 @@
 	// lado) − borde (1 px por lado) y relleno (--card-spacing de papel, 12 px por lado) de la tarjeta.
 	// Si cambia @page o ese relleno (abajo, en <style>), cambia esto.
 	const ANCHO_GRAFICA_PAPEL = 714;
-	const NOMBRE_AMBIENTE = { prod: 'Producción', dev: 'Desarrollo', local: 'Local' } as const;
+	const NOMBRE_AMBIENTE = {
+		prod: 'Producción',
+		staging: 'Staging',
+		test: 'Test',
+		dev: 'Desarrollo',
+		local: 'Local'
+	} as const;
 	const csvHref = $derived('/uso/csv' + page.url.search);
 	let preparandoPdf = $state(false);
 	let errorPdf = $state('');
